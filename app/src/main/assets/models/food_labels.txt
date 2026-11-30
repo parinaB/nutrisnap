@@ -1,0 +1,50 @@
+rice
+roti
+chapati
+dal
+chana dal
+moong dal
+rajma
+palak paneer
+spinach
+bhindi
+okra
+cauliflower
+gobhi
+potato
+aloo
+banana
+apple
+guava
+papaya
+milk
+curd
+yogurt
+paneer
+almonds
+peanuts
+boiled egg
+egg
+chicken curry
+chicken
+fish
+poha
+oats
+salad
+cucumber
+carrot
+biryani
+samosa
+dosa
+idli
+naan
+upma
+chole
+khichdi
+paratha
+kheer
+gulab jamun
+rasgulla
+pakora
+paneer tikka
+tandoori chicken
