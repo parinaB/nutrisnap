@@ -46,6 +46,7 @@ class FoodSearchViewModel @Inject constructor(
     }
 
     private val _query = MutableStateFlow("")
+    val query: StateFlow<String> = _query.asStateFlow()
     private val _categoryFilter = MutableStateFlow("All")
     private val _preferenceFilter = MutableStateFlow("All")
     private val _isSearchingRemote = MutableStateFlow(false)

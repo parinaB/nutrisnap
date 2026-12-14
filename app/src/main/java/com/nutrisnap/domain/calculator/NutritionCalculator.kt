@@ -24,7 +24,7 @@ object NutritionCalculator {
         if (weightKg <= 0.0 || heightCm <= 0.0 || age <= 0) return 0.0
         val base = (10.0 * weightKg) + (6.25 * heightCm) - (5.0 * age)
         val bmr = if (sex == BiologicalSex.MALE) base + 5.0 else base - 161.0
-        return BigDecimal(bmr).setScale(1, RoundingMode.HALF_UP).toDouble()
+        return BigDecimal.valueOf(bmr).setScale(1, RoundingMode.HALF_UP).toDouble()
     }
 
     /**
@@ -32,7 +32,7 @@ object NutritionCalculator {
      */
     fun calculateTdee(bmr: Double, palMultiplier: Double): Double {
         val tdee = bmr * palMultiplier
-        return BigDecimal(tdee).setScale(1, RoundingMode.HALF_UP).toDouble()
+        return BigDecimal.valueOf(tdee).setScale(1, RoundingMode.HALF_UP).toDouble()
     }
 
     /**
@@ -65,21 +65,22 @@ object NutritionCalculator {
             DietaryGoal.WEIGHT_GAIN -> 1.3
             DietaryGoal.WEIGHT_MAINTENANCE, DietaryGoal.GENERAL_HEALTH -> 0.83
         }
-        val targetProtein = BigDecimal(profile.weightKg * proteinFactor)
+        val targetProtein = BigDecimal.valueOf(profile.weightKg)
+            .multiply(BigDecimal.valueOf(proteinFactor))
             .setScale(1, RoundingMode.HALF_UP).toDouble()
 
         // Fat calculation:
         // ICMR-NIN recommends 20% - 30% of energy from total fat. We target 25% (midpoint).
         // 1 gram of fat = 9 kcal.
         val fatCalories = targetCalories * 0.25
-        val targetFat = BigDecimal(fatCalories / 9.0)
+        val targetFat = BigDecimal.valueOf(fatCalories / 9.0)
             .setScale(1, RoundingMode.HALF_UP).toDouble()
 
         // Carbohydrates calculation:
         // Remaining calories after protein and fat are allocated to carbs (1g carb = 4 kcal).
         val proteinCalories = targetProtein * 4.0
         val remainingCarbCalories = (targetCalories - (proteinCalories + fatCalories)).coerceAtLeast(0.0)
-        val targetCarbs = BigDecimal(remainingCarbCalories / 4.0)
+        val targetCarbs = BigDecimal.valueOf(remainingCarbCalories / 4.0)
             .setScale(1, RoundingMode.HALF_UP).toDouble()
 
         // Dietary Fibre: ICMR-NIN recommends at least 30-40g/2000 kcal from natural whole foods.

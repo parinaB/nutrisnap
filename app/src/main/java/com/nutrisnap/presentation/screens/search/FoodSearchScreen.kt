@@ -85,6 +85,7 @@ fun FoodSearchScreen(
     viewModel: FoodSearchViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
+    val queryText by viewModel.query.collectAsState()
     var showAddDialog by remember { mutableStateOf(false) }
 
     val categories = listOf("All", "Cereals", "Pulses", "Vegetables", "Fruits", "Dairy", "Nuts", "Eggs", "Meat")
@@ -149,7 +150,7 @@ fun FoodSearchScreen(
 
             // Search Input Field
             OutlinedTextField(
-                value = state.query,
+                value = queryText,
                 onValueChange = { viewModel.onQueryChange(it) },
                 label = { Text("Search dishes, fruits, dal, roti...", color = OnSurfaceVariantMuted) },
                 leadingIcon = {
@@ -160,7 +161,7 @@ fun FoodSearchScreen(
                     )
                 },
                 trailingIcon = {
-                    if (state.query.isNotBlank()) {
+                    if (queryText.isNotBlank()) {
                         IconButton(
                             onClick = { viewModel.searchRemoteUsda() },
                             enabled = !state.isSearchingRemote
@@ -191,7 +192,7 @@ fun FoodSearchScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            if (state.query.isNotBlank()) {
+            if (queryText.isNotBlank()) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),

@@ -25,7 +25,7 @@ object PortionScaler {
 
         val scaled = (valuePerReference * consumedGrams) / referenceQuantity
         // Round to 1 decimal place for clean transparency
-        return BigDecimal(scaled).setScale(1, RoundingMode.HALF_UP).toDouble()
+        return BigDecimal.valueOf(scaled).setScale(1, RoundingMode.HALF_UP).toDouble()
     }
 
     /**
